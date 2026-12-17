@@ -1,16 +1,22 @@
-# Hi, I’m Siddhesh Kavitkar
+# Siddhesh Kavitkar
 
-I’m a third-year Electronics & Telecommunication student at **AISSMS IOIT, Pune**. I work with **STM32 HAL, Embedded C, and ESP32**, with a focus on sensor integration and hardware–firmware debugging.
+**Embedded firmware · Drone avionics · Pune, India**
 
-I lead avionics and core firmware at **AARG**, my college drone team, and previously interned at **IIT Ropar**.
+I write C for STM32 flight controllers and Python to coordinate drones over MAVLink. I lead avionics and core firmware for **AARG**, our drone team at **AISSMS IOIT**.
 
-<p align="center">
-  <img src="assets/workbench.jpg" width="300" alt="Siddhesh working with soldering tools at his electronics workbench">
-</p>
+I’m in my third year of Electronics & Telecommunication Engineering. During my research internship at **IIT Ropar**, I received the **Best Intern Award**.
 
-### Selected projects
+### What happens when I tilt the flight controller?
 
-- **[Marut FCU](https://github.com/siddhu561/Marut_FCU)** — Student-built STM32 flight controller firmware with sensor integration and MAVLink telemetry.
-- **[SMD PCB Designs](https://github.com/siddhu561/SMD-PCB-Designs)** — Board layouts, signal routing, and power routing in EasyEDA.
+I worked on the MPU6050 driver for [Marut FCU](https://github.com/siddhu561/Marut_FCU). Here’s how the ground station gets the roll and pitch angles.
 
-**Open to Summer 2027 embedded firmware internships.**
+1. [Read the sensor](https://github.com/siddhu561/Marut_FCU/blob/0efe92cbfab1ecc2e18091efa682f617a39e6f42/firmware/Marut_GroundFILL/Marut_GroundFILL/Core/Src/mpu6050.c#L68-L101) — The STM32 reads acceleration and angular velocity over I²C.
+2. [Estimate roll and pitch](https://github.com/siddhu561/Marut_FCU/blob/0efe92cbfab1ecc2e18091efa682f617a39e6f42/firmware/Marut_GroundFILL/Marut_GroundFILL/Core/Src/mpu6050.c#L244-L264) — Kalman filters combine tilt from the accelerometer with rotation rates from the gyroscope.
+3. [Send the angles](https://github.com/siddhu561/Marut_FCU/blob/0efe92cbfab1ecc2e18091efa682f617a39e6f42/firmware/Marut_GroundFILL/Marut_GroundFILL/Core/Src/mav_messages.c#L45-L58) — A MAVLink `ATTITUDE` message carries both angles to the ground station.
+
+### Also on my bench
+
+- [STM32F401 drivers](https://github.com/siddhu561/STM32-BareMetal-Library-STM32F401CCU6-/tree/main/Drivers) — GPIO, UART, ADC, timers, I²C and the MPU6050 in Embedded C.
+- [PCB designs](https://github.com/siddhu561/SMD-PCB-Designs/tree/main/CW-142%20version_1) — The CW-142 schematic, EasyEDA layout and Gerber files.
+
+**Open to Summer 2027 firmware internships** · [Connect on LinkedIn](https://www.linkedin.com/in/siddhesh-kavitkar-1a3469339/)
